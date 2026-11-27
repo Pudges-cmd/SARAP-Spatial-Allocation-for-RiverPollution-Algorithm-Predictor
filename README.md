@@ -4,7 +4,7 @@ SARAP is a geospatial machine learning project for predicting river pollution so
 
 ## Branches
 
-- **`main`**: Baseline Random Forest implementation (`RandomForests.ipynb` / `v6.ipynb`).
+- **`main`**: Baseline Random Forest implementation (`RandomForests.ipynb`).
 - **`xgboost`**: Gradient-boosted implementation (`XGBoost.ipynb`) using `xgboost.XGBClassifier` on the same 15-feature OpenStreetMap + water quality pipeline.
 
 ## Repository Contents (`xgboost` branch)
@@ -12,7 +12,7 @@ SARAP is a geospatial machine learning project for predicting river pollution so
 | File | Description |
 | --- | --- |
 | `XGBoost.ipynb` | XGBoost pipeline: fetches Naga River geometry from OpenStreetMap via `osmnx`, computes spatial and water-quality features, trains and evaluates `XGBClassifier` (holdout split + 10-fold stratified CV), detects spatial hotspots via `BallTree`, and generates Folium maps and feature importance plots. |
-| `v6.ipynb` | Baseline Random Forest pipeline (`RandomForestClassifier`). |
+| `RandomForests.ipynb` | Baseline Random Forest pipeline (`RandomForestClassifier`, formerly `v6.ipynb`). |
 | `v3.ipynb` | Earlier iteration of the pipeline using manually traced river waypoints and `osmnx` spatial exploration. |
 | `sarap_full_dataset_xgboost.csv` | Generated dataset from `XGBoost.ipynb` including spatial metrics, water quality values, WQI, prediction confidence, and hotspot status (`Normal`: 210, `Hotspot`: 36, `Watch Zone`: 4). |
 | `sarap_model_xgboost.pkl` | Serialized XGBoost model bundle (`model`, `label_encoder`, `feature_columns`). |
@@ -21,7 +21,7 @@ SARAP is a geospatial machine learning project for predicting river pollution so
 | `sarap_hotspot_map_xgboost.html` | Interactive Folium map highlighting `Hotspot`, `Watch Zone`, and `Normal` areas (`XGBoost.ipynb`). |
 | `sarap_full_dataset.csv`, `sarap_model_v6.pkl`, `feature_importance_v6.png`, `sarap_pollution_map_v6.html`, `sarap_hotspot_map_v6.html` | Baseline `v6` dataset, Random Forest model artifact, plot, and maps. |
 
-## Methodology (`XGBoost.ipynb` & `v6.ipynb`)
+## Methodology (`XGBoost.ipynb` & `RandomForests.ipynb`)
 
 1. **River & Spatial Geometry**: Retrieves real Naga River waterway geometry from OpenStreetMap (`osmnx` + `shapely`) and projects coordinates to local XY space to compute distances to residential areas, industrial zones, roads, and the river.
 2. **Feature Set (15 features)**:
@@ -31,7 +31,7 @@ SARAP is a geospatial machine learning project for predicting river pollution so
    - **XGBoost (`XGBoost.ipynb`)**: `XGBClassifier(n_estimators=200, max_depth=4, learning_rate=0.05, subsample=0.8, colsample_bytree=0.8, eval_metric='mlogloss', random_state=42)` classifying `Domestic`, `Industrial`, and `Mixed` sources.
      - **Holdout Test Accuracy (`n=25`)**: `0.960` (weighted F1: `0.96`)
      - **10-Fold Stratified CV**: Mean Accuracy `0.940`, Mean Weighted Precision `0.947`, Mean Weighted Recall `0.940`, Mean Weighted F1 `0.940`
-   - **Random Forest (`v6.ipynb`)**: `RandomForestClassifier(n_estimators=200, random_state=42)` evaluated with the same split and 10-fold `StratifiedKFold` setup.
+   - **Random Forest (`RandomForests.ipynb`)**: `RandomForestClassifier(n_estimators=200, random_state=42)` evaluated with the same split and 10-fold `StratifiedKFold` setup.
 4. **Hotspot Detection & Visualization**: Uses `sklearn.neighbors.BallTree` (300 m radius) to identify nearby poor-quality neighbors (`WQI < 35`, `prediction_confidence > 0.75`, `poor_quality_neighbors >= 4`) and classifies points into `Hotspot`, `Watch Zone`, and `Normal`, rendered on interactive `folium` maps (`Esri.WorldStreetMap` basemap).
 
 ## Setup & Usage
@@ -48,7 +48,7 @@ SARAP is a geospatial machine learning project for predicting river pollution so
    ```bash
    pip install pandas numpy matplotlib scikit-learn xgboost osmnx shapely folium joblib jupyter
    ```
-3. Launch Jupyter and open `XGBoost.ipynb` (or `v6.ipynb` / `RandomForests.ipynb` on `main`):
+3. Launch Jupyter and open `XGBoost.ipynb` (or `RandomForests.ipynb` for the Random Forest baseline):
    ```bash
    jupyter notebook XGBoost.ipynb
    ```
