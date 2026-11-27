@@ -2,11 +2,16 @@
 
 SARAP is a geospatial machine learning project for predicting river pollution sources, assessing Water Quality Index (WQI) levels, and identifying pollution hotspots along the **Naga River** using OpenStreetMap geometry, spatial proximity features, water quality parameters, and a Random Forest classifier.
 
+## Branches
+
+- **`main`**: Random Forest pipeline (`RandomForests.ipynb`).
+- **`xgboost`**: Gradient-boosted pipeline (`XGBoost.ipynb`) using `XGBClassifier`.
+
 ## Repository Contents
 
 | File | Description |
 | --- | --- |
-| `v6.ipynb` | Latest notebook: fetches Naga River geometry from OpenStreetMap via `osmnx`, computes spatial and water-quality features, trains and evaluates the Random Forest classifier (with 10-fold stratified cross-validation), detects spatial hotspots via `BallTree`, and generates interactive Folium maps and feature importance plots. |
+| `RandomForests.ipynb` | Latest Random Forest notebook (formerly `v6.ipynb`): fetches Naga River geometry from OpenStreetMap via `osmnx`, computes spatial and water-quality features, trains and evaluates `RandomForestClassifier` (with 10-fold stratified cross-validation), detects spatial hotspots via `BallTree`, and generates interactive Folium maps and feature importance plots. |
 | `v3.ipynb` | Earlier iteration of the pipeline using manually traced river waypoints and `osmnx` spatial exploration. |
 | `sarap_full_dataset.csv` | Dataset containing sample coordinates, spatial proximity metrics, water quality measurements, WQI scores/categories, predicted labels, and hotspot classifications. |
 | `sarap_model_v6.pkl` | Serialized `v6` model artifact. |
@@ -14,7 +19,7 @@ SARAP is a geospatial machine learning project for predicting river pollution so
 | `sarap_pollution_map_v6.html` | Interactive Folium map visualizing predicted pollution sources along the Naga River. |
 | `sarap_hotspot_map_v6.html` | Interactive Folium map highlighting `Hotspot`, `Watch Zone`, and `Normal` areas. |
 
-## Methodology (`v6.ipynb`)
+## Methodology (`RandomForests.ipynb`)
 
 1. **River & Spatial Geometry**: Retrieves real Naga River waterway geometry from OpenStreetMap (`osmnx` + `shapely`) and projects coordinates to local XY space to compute distances to residential areas, industrial zones, roads, and the river.
 2. **Feature Set**:
@@ -37,8 +42,8 @@ SARAP is a geospatial machine learning project for predicting river pollution so
    ```bash
    pip install pandas numpy matplotlib scikit-learn osmnx shapely folium jupyter
    ```
-3. Launch Jupyter and open `v6.ipynb`:
+3. Launch Jupyter and open `RandomForests.ipynb`:
    ```bash
-   jupyter notebook v6.ipynb
+   jupyter notebook RandomForests.ipynb
    ```
    You can also open `sarap_pollution_map_v6.html` and `sarap_hotspot_map_v6.html` directly in any web browser to view the generated maps.
