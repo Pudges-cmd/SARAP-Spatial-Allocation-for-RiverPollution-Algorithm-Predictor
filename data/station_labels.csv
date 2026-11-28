@@ -1,0 +1,23 @@
+station,location,barangay,latitude,longitude,final_label,label_status,rule_implied_label,override,residential,commercial,industrial,outfall,review_flag
+1,"Sabang Bridge, adjacent to Barangay Hall",Sabang,13.618083,123.18165,Domestic,Usable,Mixed,Yes,High,Some,None,Seen,Override has no note. Imagery date missing.
+2,"Tabuco Bridge, adjacent to Naga City People's Mall",Tabuco,13.619917,123.18375,Mixed,Usable,Mixed,No,Medium,Dense,None,Seen,Imagery date missing.
+3,"Panganiban Bridge, boundary of San Francisco and Lerma",San Francisco / Lerma,13.623167,123.18695,Mixed,Usable,Mixed,No,High,Dense,None,Seen,Imagery date missing.
+4,"Colgante Bridge, boundary of San Francisco and Peñafrancia",San Francisco / Peñafrancia,13.627467,123.189033,Mixed,Usable,Mixed,No,Medium,Dense,None,Seen,Imagery date missing.
+5,"Confluence of Mangga Creek and Naga River (adjacent to Station 20)",Dayangdang,13.63015,123.193483,Domestic,Usable,Mixed,Yes,High,Some,None,Seen,Override has no note. Imagery date missing.
+6,"Magsaysay Bridge, adjacent to Avenue Plaza Hotel",Balatas,13.632867,123.195517,Mixed,Usable,Mixed,No,Medium,Dense,None,Seen,Imagery date missing.
+7,"Daungan Ni Ina, adjacent to Basilica Minore",San Felipe / Balatas,13.633583,123.198617,Domestic,Usable,Mixed,Yes,High,Some,None,Seen,Override has no note. Imagery date missing.
+8,"Balatas-Matiway Bridge",Balatas,13.633383,123.20705,Domestic,Usable,Domestic,No,Medium,None,None,None,Imagery date missing.
+9,"Balatas-Cararayan Bridge",Balatas / Cararayan,13.629817,123.21645,Unclear,Exclude,Unclear,No,Low,None,None,None,Imagery date missing.
+10,"Upstream of Station 9, Zone 5",Balatas,13.627517,123.2175,Domestic,Usable,Unclear,Yes,Low,None,None,None,Override has no note. Domestic with Low residential. Imagery date missing.
+11,"Peñafrancia River, Villa Corazon Subdivision",Del Rosario,13.62555,123.230917,Domestic,Usable,Mixed,Yes,High,Some,None,Seen,Override has no note. Imagery date missing.
+12,"Del Rosario-Cararayan Bridge, adjacent to NAPOCOR",Del Rosario,13.6176,123.242083,Domestic,Usable,Unclear,Yes,Low,None,None,None,Override has no note. Domestic with Low residential. Imagery date missing.
+13,"Yaboo River, Zone 2",San Isidro,13.63755,123.2933,Mixed,Usable,Mixed,No,Medium,Some,None,None,Imagery date missing.
+14,"Yaboo River, Panicuason",Panicuason,13.64825,123.31595,Mixed,Usable,Mixed,No,Medium,Some,None,Seen,Imagery date missing.
+15,"Caromatic-Carolina Bridge",Carolina,13.642417,123.288483,Domestic,Usable,Domestic,No,Medium,None,None,None,Imagery date missing.
+16,"San Isidro-Carolina Bridge, adjacent to City Nursery",Del Rosario,13.634033,123.269633,Domestic,Usable,Domestic,No,Medium,None,None,None,Imagery date missing.
+17,"San Felipe-Matiway Bridge, within Almeda Property",San Felipe,13.6407,123.21915,Domestic,Usable,Unclear,Yes,Low,None,None,None,Override has no note. Domestic with Low residential. Imagery date missing.
+18,"Salunguigui Bridge, Sitio Salunguigui",Cararayan,13.639917,123.24475,Unclear,Exclude,Unclear,No,Low,None,None,None,Imagery date missing.
+19,"Pacol Bridge, adjacent to Naga City Sports Complex",Pacol,13.647583,123.2348,Mixed,Usable,Mixed,No,Medium,Some,None,None,Imagery date missing.
+20,"Mangga Creek, adjacent to Montessori Children's House of Learning",Dayangdang,13.63045,123.183667,Domestic,Usable,Unclear,Yes,Low,None,None,None,Override has no note. Domestic with Low residential. Imagery date missing.
+21,"Upstream of Mangga Creek, Mc Mariano Village",Balatas,13.632133,123.201933,Domestic,Usable,Mixed,Yes,High,Some,None,Seen,Override has no note. Imagery date missing.
+22,"Mangga Bridge, Mangga St.",Dayangdang,13.631217,123.196217,Industrial,Usable,Industrial,No,Low,Dense,Possible,Seen,Imagery date missing.
