@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SARAP — Naga River Real-Data Dashboard</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="styles/main.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div>
+        <h1>SARAP — Naga River Source Attribution</h1>
+        <p class="subtitle">Real-Data Benchmark (DENR-EMB 2019–2025 + OpenStreetMap + Audited Ground Truth)</p>
+      </div>
+      <div class="topbar-meta">
+        <span class="pill">22 Stations</span>
+        <span class="pill">154 Station-Year Rows</span>
+        <span class="pill">No Synthetic Data</span>
+      </div>
+    </div>
+  </header>
+
+  <nav class="folder-tabs" aria-label="Dashboard sections">
+    <button class="folder-tab active" data-tab="overview">Overview</button>
+    <button class="folder-tab" data-tab="map">Station Map</button>
+    <button class="folder-tab" data-tab="water">Water Quality</button>
+    <button class="folder-tab" data-tab="benchmarks">Model Benchmarks</button>
+    <button class="folder-tab" data-tab="figures">Figures</button>
+  </nav>
+
+  <main class="folder-sheet">
+    <!-- OVERVIEW TAB -->
+    <section id="tab-overview" class="tab-panel active">
+      <div class="kpi-grid" id="overview-kpis"></div>
+
+      <div class="two-col">
+        <div class="card">
+          <h2>Audited Station Breakdown (22 DENR-EMB Stations)</h2>
+          <p class="muted">Two-auditor Street View &amp; satellite rubric (250 m radius). Stations 9 &amp; 18 marked Unclear and excluded from modeling.</p>
+          <div class="chart-wrap">
+            <canvas id="chart-label-counts"></canvas>
+          </div>
+        </div>
+        <div class="card">
+          <h2>Best Real-Data Model Performance (No Hybrid Models)</h2>
+          <p class="muted">Comparison of Random Forest, XGBoost, and CatBoost across 2024–2025 LOSO and 2019–2025 Temporal validation.</p>
+          <div class="chart-wrap">
+            <canvas id="chart-overview-models"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Project Provenance &amp; Anti-Leakage Summary</h2>
+        <ul class="clean-list">
+          <li><strong>Water Quality Source:</strong> DENR-EMB Region V annual-average monitoring tables (2019–2025, 22 stations, 154 rows). Missing values (e.g., 2019 Chloride, 2022 Temp) are left as <code>NaN</code> with zero synthetic imputation.</li>
+          <li><strong>Spatial Features:</strong> Per-station 600 m OpenStreetMap queries (<code>EPSG:32651</code>) for <code>dist_to_river_m</code> and <code>dist_road_m</code>. Label-evidence building/land-use counts are strictly excluded from all feature matrices.</li>
+          <li><strong>Models Evaluated:</strong> Regularized and baseline <strong>Random Forest</strong>, <strong>XGBoost</strong>, and <strong>CatBoost</strong> evaluated via Leave-One-Station-Out (LOSO) CV, Temporal split (<code>2019–2023 → 2024–2025</code>), majority baselines, and 20-shuffle permutation tests.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- STATION MAP TAB -->
+    <section id="tab-map" class="tab-panel">
+      <div class="controls-bar">
+        <label>
+          Filter by Audited Label:
+          <select id="map-label-filter">
+            <option value="ALL">All Stations (22)</option>
+            <option value="Domestic">Domestic (12)</option>
+            <option value="Mixed">Mixed (7)</option>
+            <option value="Industrial">Industrial (1)</option>
+            <option value="Unclear">Unclear / Excluded (2)</option>
+          </select>
+        </label>
+        <div class="legend">
+          <span class="dot domestic"></span> Domestic
+          <span class="dot mixed"></span> Mixed
+          <span class="dot industrial"></span> Industrial
+          <span class="dot unclear"></span> Unclear
+        </div>
+      </div>
+
+      <div class="card">
+        <div id="station-map"></div>
+      </div>
+
+      <div class="card">
+        <h2>Station Directory &amp; OSM Distances</h2>
+        <div class="table-scroll">
+          <table id="station-table">
+            <thead>
+              <tr>
+                <th>St</th>
+                <th>Location</th>
+                <th>Barangay</th>
+                <th>Audited Label</th>
+                <th>Status</th>
+                <th>River Dist (m)</th>
+                <th>Road Dist (m)</th>
+                <th>2025 DO / BOD</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- WATER QUALITY TAB -->
+    <section id="tab-water" class="tab-panel">
+      <div class="controls-bar">
+        <label>
+          Year:
+          <select id="wq-year-select">
+            <option value="2025">2025</option>
+            <option value="2024">2024</option>
+            <option value="2023">2023</option>
+            <option value="2022">2022</option>
+            <option value="2021">2021</option>
+            <option value="2020">2020</option>
+            <option value="2019">2019</option>
+            <option value="ALL">All Years (2019–2025)</option>
+          </select>
+        </label>
+        <label>
+          Parameter (Chart):
+          <select id="wq-param-select">
+            <option value="DO_mgL">DO (mg/L)</option>
+            <option value="BOD_mgL">BOD (mg/L)</option>
+            <option value="TSS_mgL">TSS (mg/L)</option>
+            <option value="Phosphate_mgL">Phosphate (mg/L)</option>
+            <option value="Nitrate_mgL">Nitrate (mg/L)</option>
+            <option value="Chloride_mgL">Chloride (mg/L)</option>
+            <option value="pH">pH</option>
+            <option value="Temp_C">Temp (°C)</option>
+            <option value="Oil_Grease_mgL">Oil &amp; Grease (mg/L)</option>
+            <option value="Color_TCU">Color (TCU)</option>
+          </select>
+        </label>
+        <label>
+          Station Trend (for All Years):
+          <select id="wq-station-select">
+            <option value="ALL">All Stations (Selected Year)</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="card">
+        <h2 id="wq-chart-title">Water Quality Parameter Across Stations</h2>
+        <div class="chart-wrap tall">
+          <canvas id="chart-wq"></canvas>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>DENR-EMB Monitoring Records</h2>
+        <div class="table-scroll">
+          <table id="wq-table">
+            <thead>
+              <tr>
+                <th>Year</th>
+                <th>St</th>
+                <th>Barangay</th>
+                <th>Label</th>
+                <th>pH</th>
+                <th>Temp</th>
+                <th>DO</th>
+                <th>BOD</th>
+                <th>TSS</th>
+                <th>O&amp;G</th>
+                <th>PO4</th>
+                <th>NO3</th>
+                <th>Chloride</th>
+                <th>Color</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODEL BENCHMARKS TAB -->
+    <section id="tab-benchmarks" class="tab-panel">
+      <div class="controls-bar">
+        <label>
+          Benchmark Suite:
+          <select id="bench-suite-select">
+            <option value="2019_2025_3c">2019–2025: 3-Class Temporal (Train ≤2023 → Test 2024–25)</option>
+            <option value="2019_2025_2c">2019–2025: 2-Class Companion (LOSO + Temporal)</option>
+            <option value="2024_2025_reg">2024–2025: Small-N Regularized + Set C (LOSO)</option>
+            <option value="2024_2025_base">2024–2025: Untuned Baseline Set A / B (LOSO)</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="card">
+        <h2 id="bench-chart-title">Benchmark Accuracy &amp; Macro-F1</h2>
+        <div class="chart-wrap tall">
+          <canvas id="chart-bench"></canvas>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Detailed Metrics Table</h2>
+        <div class="table-scroll">
+          <table id="bench-table">
+            <thead></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- FIGURES TAB -->
+    <section id="tab-figures" class="tab-panel">
+      <div class="figures-grid">
+        <div class="card">
+          <h3>2019–2025 Ground-Truth Comparison</h3>
+          <img src="assets/results_2019_2025_comparison.png" alt="2019-2025 comparison" />
+        </div>
+        <div class="card">
+          <h3>Baseline vs. Small-N Regularized (2024–2025)</h3>
+          <img src="assets/baseline_vs_regularized.png" alt="Baseline vs regularized" />
+        </div>
+        <div class="card">
+          <h3>RF Feature Importances — Set A (Water Only)</h3>
+          <img src="assets/rf_feature_importance_setA.png" alt="RF feature importance Set A" />
+        </div>
+        <div class="card">
+          <h3>RF Feature Importances — Set B (Water + OSM)</h3>
+          <img src="assets/rf_feature_importance_setB.png" alt="RF feature importance Set B" />
+        </div>
+        <div class="card full-span">
+          <h3>Aggregated LOSO Confusion Matrices (2024–2025 Baseline)</h3>
+          <img src="assets/confusion_matrices.png" alt="Confusion matrices" />
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="data/sarap_data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
